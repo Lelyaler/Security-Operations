@@ -5,151 +5,144 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Security Operations Console - Network &amp; Incident Telemetry</title>
-    <meta name="description" content="Security Operations Center (SOC) dashboard for real-time network traffic telemetry, latency percentiles, and incident mitigation." />
+    <meta
+      name="description"
+      content="Security Operations Center (SOC) dashboard for real-time network traffic telemetry, latency analysis, and incident mitigation."
+    />
     <meta name="theme-color" content="#d6cebf" />
-    <meta name="color-scheme" content="light" />
-    <meta name="mobile-web-app-capable" content="yes" />
-
-    <link rel="preload" as="image" href="/glass-bg-sm.webp" media="(max-width: 720px)" type="image/webp" />
-    <link rel="preload" as="image" href="/glass-bg.webp" media="(min-width: 721px)" type="image/webp" />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    />
-    <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      media="print"
-      onload="this.media='all'"
     />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      />
-    </noscript>
-
-    <style>
-      :root {
-        --bg-dark: #d6cebf;
-        --gw-ink: #242b27;
-        --gw-muted: #5b6458;
-      }
-      body {
-        margin: 0;
-        background-color: #d6cebf;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        color: #242b27;
-        overflow-x: hidden;
-      }
-      .app-shell-pre {
-        display: flex;
-        min-height: 100vh;
-        min-height: 100dvh;
-        padding: 14px;
-        gap: 14px;
-        box-sizing: border-box;
-      }
-      .app-shell-side {
-        width: 248px;
-        background: rgba(244, 238, 228, 0.55);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.5);
-        border-radius: 28px;
-        padding: 24px 20px;
-        box-sizing: border-box;
-      }
-      .app-shell-main {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-        min-width: 0;
-      }
-      .app-shell-hdr {
-        height: 76px;
-        background: rgba(250, 245, 237, 0.65);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.5);
-        border-radius: 22px;
-        padding: 0 24px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        box-sizing: border-box;
-      }
-      .app-shell-cnt {
-        padding: 0 4px;
-      }
-      .app-shell-kpis {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 16px;
-      }
-      .app-shell-card {
-        background: rgba(250, 245, 237, 0.65);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.5);
-        border-radius: 22px;
-        padding: 20px 22px;
-        box-sizing: border-box;
-      }
-      @media (max-width: 900px) {
-        .app-shell-pre { padding: 10px; gap: 10px; }
-        .app-shell-side { display: none; }
-        .app-shell-hdr { height: 66px; padding: 0 16px; border-radius: 20px; }
-        .app-shell-kpis { grid-template-columns: 1fr; gap: 12px; }
-      }
-    </style>
   </head>
-  <body>
-    <div id="root">
-      <div class="app-shell-pre">
-        <aside class="app-shell-side">
-          <div style="font-weight: 700; font-size: 1.15rem; color: #294b39; letter-spacing: -0.01em;">secops</div>
-        </aside>
-        <div class="app-shell-main">
-          <header class="app-shell-hdr">
-            <div>
-              <div style="font-size: 1.25rem; font-weight: 600; color: #242b27; letter-spacing: -0.02em;">Overview</div>
-              <div style="font-size: 0.75rem; color: #5b6458; margin-top: 2px;">Gateway traffic, latency and response codes</div>
-            </div>
-            <div style="font-size: 0.72rem; font-family: monospace; color: #326b54; font-weight: 600; background: rgba(220, 233, 218, 0.85); padding: 4px 10px; border-radius: 999px;">99.98% UPTIME</div>
-          </header>
-          <main class="app-shell-cnt">
-            <div class="app-shell-kpis">
-              <div class="app-shell-card">
-                <div style="font-size: 0.78rem; color: #5b6458;">Requests</div>
-                <div style="font-size: 2rem; font-weight: 600; color: #242b27; margin: 6px 0; letter-spacing: -0.03em;">14.8M</div>
-                <div style="font-size: 0.74rem; color: #326b54; font-weight: 600;">+12.4% vs last week</div>
-              </div>
-              <div class="app-shell-card">
-                <div style="font-size: 0.78rem; color: #5b6458;">Rejected (4xx/5xx)</div>
-                <div style="font-size: 2rem; font-weight: 600; color: #242b27; margin: 6px 0; letter-spacing: -0.03em;">32.1K</div>
-                <div style="font-size: 0.74rem; color: #326b54; font-weight: 600;">-8.3% vs last week</div>
-              </div>
-              <div class="app-shell-card">
-                <div style="font-size: 0.78rem; color: #5b6458;">Active sockets</div>
-                <div style="font-size: 2rem; font-weight: 600; color: #242b27; margin: 6px 0; letter-spacing: -0.03em;">4,190</div>
-                <div style="font-size: 0.74rem; color: #326b54; font-weight: 600;">+5.1% vs yesterday</div>
-              </div>
-              <div class="app-shell-card">
-                <div style="font-size: 0.78rem; color: #5b6458;">Open incidents</div>
-                <div style="font-size: 2rem; font-weight: 600; color: #242b27; margin: 6px 0; letter-spacing: -0.03em;">2</div>
-                <div style="font-size: 0.74rem; color: #5b6458;">need triage</div>
-              </div>
-            </div>
-          </main>
+  <body class="min-h-screen bg-[#d6cebf] text-[#242b27] antialiased">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <!-- Top Bar -->
+      <header class="soc-glass mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-3 w-3 rounded-full bg-emerald-700 animate-pulse" aria-hidden="true"></span>
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-[#5b6458]">
+              SOC // Live Telemetry Console
+            </p>
+            <h1 class="text-lg font-bold tracking-tight sm:text-xl">
+              Cybersecurity Operations Center
+            </h1>
+          </div>
         </div>
-      </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span
+            id="soc-threat-badge"
+            class="rounded-md border border-[#242b27]/20 bg-[#242b27]/5 px-3 py-1.5 font-mono text-xs font-semibold"
+          >
+            THREAT LEVEL: ELEVATED
+          </span>
+          <button
+            id="soc-pause-btn"
+            type="button"
+            class="cursor-pointer rounded-md border border-[#242b27] bg-[#242b27] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#f5f1e8] transition-colors hover:bg-[#3a443e]"
+          >
+            PAUSE STREAM
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI Grid -->
+      <section class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Key telemetry metrics">
+        <article class="soc-glass rounded-xl p-4">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-[#5b6458]">Total Traffic</p>
+          <p class="mt-2 font-mono text-2xl font-bold" id="kpi-rps">0</p>
+          <p class="mt-1 text-xs text-[#5b6458]">Requests / sec across edge</p>
+        </article>
+        <article class="soc-glass rounded-xl p-4">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-[#5b6458]">Blocked Threats</p>
+          <p class="mt-2 font-mono text-2xl font-bold text-red-900" id="kpi-blocked">0</p>
+          <p class="mt-1 text-xs text-[#5b6458]">Mitigated by edge WAF</p>
+        </article>
+        <article class="soc-glass rounded-xl p-4">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-[#5b6458]">Active Incidents</p>
+          <p class="mt-2 font-mono text-2xl font-bold" id="kpi-active">0</p>
+          <p class="mt-1 text-xs text-[#5b6458]">Awaiting operator action</p>
+        </article>
+        <article class="soc-glass rounded-xl p-4">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-[#5b6458]">Edge Latency (p95)</p>
+          <p class="mt-2 font-mono text-2xl font-bold" id="kpi-latency">0 ms</p>
+          <p class="mt-1 text-xs text-[#5b6458]">Global PoP response time</p>
+        </article>
+      </section>
+
+      <!-- Traffic Chart + Audit Log -->
+      <section class="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div class="soc-glass rounded-xl p-5 lg:col-span-2">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold uppercase tracking-wider">Network Traffic Telemetry</h2>
+              <p class="text-xs text-[#5b6458]">Clean requests vs. blocked anomalies (HTML5 Canvas)</p>
+            </div>
+            <div class="flex items-center gap-4 font-mono text-xs">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-sm bg-[#242b27]"></span> Clean
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-sm bg-red-700"></span> Blocked
+              </span>
+            </div>
+          </div>
+          <div class="relative h-[260px] w-full">
+            <canvas id="soc-traffic-chart" class="h-full w-full block"></canvas>
+          </div>
+          <p
+            id="soc-chart-tooltip"
+            class="mt-2 min-h-[1.25rem] font-mono text-xs text-[#5b6458] opacity-0 transition-opacity"
+          ></p>
+        </div>
+
+        <aside class="soc-glass rounded-xl p-5">
+          <h2 class="mb-3 text-sm font-bold uppercase tracking-wider">Operator Audit Log</h2>
+          <ul id="soc-audit-log" class="space-y-2"></ul>
+        </aside>
+      </section>
+
+      <!-- Incidents Table -->
+      <section class="soc-glass rounded-xl p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-sm font-bold uppercase tracking-wider">Incident Queue</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter by severity">
+              <button type="button" data-severity="ALL" class="cursor-pointer rounded border border-[#242b27] bg-[#242b27] px-2.5 py-1 font-mono text-xs font-semibold text-[#f5f1e8]">ALL</button>
+              <button type="button" data-severity="CRITICAL" class="cursor-pointer rounded border border-[#242b27]/25 bg-transparent px-2.5 py-1 font-mono text-xs font-semibold text-[#242b27]">CRITICAL</button>
+              <button type="button" data-severity="HIGH" class="cursor-pointer rounded border border-[#242b27]/25 bg-transparent px-2.5 py-1 font-mono text-xs font-semibold text-[#242b27]">HIGH</button>
+              <button type="button" data-severity="MEDIUM" class="cursor-pointer rounded border border-[#242b27]/25 bg-transparent px-2.5 py-1 font-mono text-xs font-semibold text-[#242b27]">MEDIUM</button>
+            </div>
+            <input
+              id="soc-search"
+              type="search"
+              placeholder="Filter IP, node, signature..."
+              class="rounded border border-[#242b27]/25 bg-white/50 px-3 py-1 font-mono text-xs text-[#242b27] placeholder:text-[#5b6458] focus:border-[#242b27] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-[#242b27]/20 font-mono text-[11px] uppercase tracking-wider text-[#5b6458]">
+                <th class="pb-2.5 pr-3">ID</th>
+                <th class="pb-2.5 pr-3">Severity</th>
+                <th class="pb-2.5 pr-3">Node</th>
+                <th class="pb-2.5 pr-3">Source IP</th>
+                <th class="pb-2.5 pr-3">Signature</th>
+                <th class="pb-2.5 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="soc-incident-body"></tbody>
+          </table>
+        </div>
+      </section>
     </div>
-    <script type="module" src="/src/main.tsx"></script>
+
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -1,36 +1,25 @@
 {
   "name": "security-operations-console",
   "private": true,
-  "version": "1.1.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "Security Operations Center (SOC) telemetry, traffic analysis, and incident mitigation console.",
+  "description": "Security Operations Center (SOC) telemetry, traffic analysis, and incident mitigation console built with Vanilla JS, HTML5, Tailwind CSS, and HTML5 Canvas.",
   "homepage": "https://Lelyaler.github.io/Security-Operations",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "oxlint",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist --no-history -m 'release: v1.1.0'"
+    "deploy": "gh-pages -d dist --no-history -m 'release: v2.0.0 vanilla-js-tailwind'"
   },
   "dependencies": {
-    "@gsap/react": "^2.1.2",
-    "gsap": "^3.15.1",
-    "lucide-react": "^1.21.0",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "recharts": "^3.9.0"
+    "gsap": "^3.15.1"
   },
   "devDependencies": {
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.2",
+    "@tailwindcss/vite": "^4.1.0",
     "gh-pages": "^6.3.0",
-    "oxlint": "^1.69.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.1.0",
+    "tailwindcss": "^4.1.0",
     "vitest": "^4.1.11"
   }
 }

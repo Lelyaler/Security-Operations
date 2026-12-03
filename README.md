@@ -1,41 +1,20 @@
-# Edge Gateway & Security Telemetry Console
+# Cybersecurity Operations Center (SOC)
 
-Интерфейс мониторинга распределенных API-шлюзов, сетевой телеметрии и аудита правил блокировки трафика.
+Interactive Security Operations Center (SOC) telemetry and incident mitigation console built with **Vanilla JavaScript (ES6+)**, **HTML5**, **Tailwind CSS**, and **HTML5 Canvas** (zero framework overhead).
 
-[**Открыть Live Demo**](https://lelyaler.github.io/Security-Operations/)
+- **Live Demo:** https://lelyaler.github.io/Security-Operations/
+- **Stack:** JavaScript (ES6+), HTML5, Tailwind CSS, HTML5 Canvas, Vite, Vitest
 
----
+## Features
 
-## О проекте и мотивация
+- Real-time network traffic & blocked threat telemetry rendered on **HTML5 Canvas** with hover crosshair and tooltip.
+- Incident queue with severity filtering (`ALL`, `CRITICAL`, `HIGH`, `MEDIUM`), search by IP/node/signature, and live mitigation workflow.
+- Operator audit log and stream pause/resume controls.
 
-Проект разработан как pet-project для исследования архитектурных подходов к рендерингу потоковых телеметрических данных на фронтенде с высокой частотой обновления, строгой типизацией на TypeScript и бескомпромиссной оптимизацией Core Web Vitals.
+## Development & Tests
 
-Основная задача — создать интерфейс наблюдаемости (observability), приближенный по эргономике к панелям Cloudflare, Datadog и AWS API Gateway, без использования тяжелых готовых UI-китов (MUI, Ant Design), опираясь на кастомную дизайн-систему на чистом CSS.
-
-### Ключевые технические задачи:
-
-1. **Оптимизация критического пути рендеринга (Performance 95+)**:
-   - Асинхронная неблокирующая загрузка веб-шрифтов через `rel="preload"` и `media="print"`.
-   - Внедрение статического inline-каркаса в HTML-шаблон для достижения FCP < 200 мс и предотвращения сдвига макета (CLS = 0).
-   - Вынесение тяжелого пакета визуализации (`recharts` + `d3`) в отложенный асинхронный чанк (`React.lazy` + `Suspense` + фильтрация `modulePreload`), что снизило критический JS-бандл с 620 КБ до ~67 КБ (gzip).
-
-2. **Работа с высокочастотным потоком данных (Telemetry Stream)**:
-   - Реализация кольцевого буфера фиксированной длины (FIFO) для предотвращения утечек памяти при длительных сессиях мониторинга.
-   - Независимый генератор телеметрии с реалистичной вариативностью задержек, динамическим расчетом джиттера и распределением HTTP-статусов (200 / 304 / 429 / 504).
-   - Поддержка паузы, очистки и фильтрации трафика в реальном времени.
-
-3. **Синхронизация состояния и экспорт**:
-   - Сохранение активных фильтров, поискового запроса и открытого инцидента в URL-параметрах для удобства обмена ссылками между инженерами.
-   - Клиентская генерация дампов аудита в форматах CSV и JSON через Blob API.
-   - Синхронизация внешних индикаторов аномалий с публичным каталогом CISA KEV с сохранением локальных оверрайдов в localStorage.
-
----
-
-## Стек технологий
-
-* **Фреймворк:** React 19
-* **Язык:** TypeScript (strict mode, без `any`)
-* **Сборка:** Vite
-* **Графика и визуализация:** Recharts, Lucide Icons
-* **Тестирование:** Vitest
-* **Линтинг:** Oxlint
+```bash
+npm install
+npm test
+npm run build
+```
